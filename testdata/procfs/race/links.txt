@@ -1,0 +1,4 @@
+# Symlinks created by the test helper: <path relative to proc/> <target>
+self/ns/net net:[4026531840]
+4001/fd/3 socket:[51002]
+4003/fd/9 socket:[51003]

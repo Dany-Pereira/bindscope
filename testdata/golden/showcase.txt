@@ -1,0 +1,30 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (5 listening), tcp6 ok (1 listening), skipped lines 0
+  processes      ok
+  engine         ok: version 28.3.3, API 1.51, 4 published TCP port(s), loopback L2 fix present, /var/run/docker.sock
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        none: every column was observed
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+
+PORT   PROTO  BIND        SCOPE             PROCESS                SOURCE                SEVERITY  VERDICT
+5432   tcp    0.0.0.0     wildcard          no socket (NAT)        container:billing-db  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+       -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+5432   tcp6   ::          wildcard          no socket (NAT)        container:billing-db  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on ::)
+       -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+11211  tcp    0.0.0.0     wildcard          memcached (1402)       host                  CRITICAL  WILDCARD_BIND
+       -> action: validate cloud/security-group and host INPUT rules, or bind this service to loopback or a private address.
+3306   tcp    10.0.0.5    private           mysqld (1310)          host                  HIGH      SPECIFIC_ADDRESS_BIND
+22     tcp    0.0.0.0     wildcard          sshd (811)             host                  MEDIUM    WILDCARD_BIND
+22     tcp6   ::          wildcard (v4+v6)  sshd (811)             host                  MEDIUM    WILDCARD_BIND
+8080   tcp    0.0.0.0     wildcard          no socket (NAT)        container:web         MEDIUM    HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+       -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+53     tcp    127.0.0.53  loopback          systemd-resolve (544)  host                  INFO      LOOPBACK_ONLY
+3000   tcp    127.0.0.1   loopback          node (1207)            host                  INFO      LOOPBACK_ONLY
+6379   tcp    127.0.0.1   loopback          no socket (NAT)        container:cache       INFO      LOOPBACK_PUBLISHED
+
+SUMMARY 3 critical, 1 high, 3 medium, 0 low, 3 info; fail-on critical; exit 1

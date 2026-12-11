@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "ok"
+      },
+      {
+        "name": "engine",
+        "status": "ok"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "ok",
+      "reason": null,
+      "socket_path": "/var/run/docker.sock",
+      "version": "29.0.1\u001b[2J",
+      "api_version": "1.52",
+      "loopback_l2_fix": "unknown",
+      "published_tcp_ports": 2,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [
+      {
+        "column": "address",
+        "reason": "engine_host_ip_unparseable",
+        "rows": 1
+      },
+      {
+        "column": "verdict",
+        "reason": "engine_host_ip_unparseable",
+        "rows": 1
+      }
+    ],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 0,
+        "listening": 0,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 0,
+        "listening": 0,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 2,
+    "by_severity": {
+      "critical": 1,
+      "high": 1,
+      "info": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 1,
+    "strict": false,
+    "visibility_gaps": true,
+    "exit_code": 1
+  },
+  "findings": [
+    {
+      "port": 2375,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "\u001b[31mpwned\u001b[0m\u0007",
+            "id": "e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4",
+            "container_port": 2375
+          }
+        ]
+      },
+      "critical_service": "docker-api-unauthenticated",
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "critical",
+      "reason": "Published by container \u001b[31mpwned\u001b[0m\u0007 on 0.0.0.0. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it. No listening socket exists for it (userland proxy disabled); it was found in engine metadata.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 6380,
+      "protocol": "tcp",
+      "address": "not-an-ip",
+      "scope": "unknown",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "safe\u202egnp.exe\u007f\n\u0085",
+            "id": "f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5",
+            "container_port": 6379
+          }
+        ]
+      },
+      "critical_service": null,
+      "verdict": "UNKNOWN (engine_host_ip_unparseable)",
+      "verdict_code": "UNKNOWN",
+      "severity": "high",
+      "reason": "The engine reported a published port with a host address that could not be parsed.",
+      "action": null,
+      "caveat": null,
+      "confidence": "low",
+      "unknown_fields": [
+        {
+          "field": "address",
+          "reason": "engine_host_ip_unparseable"
+        },
+        {
+          "field": "verdict",
+          "reason": "engine_host_ip_unparseable"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

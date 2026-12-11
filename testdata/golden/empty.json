@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "ok"
+      },
+      {
+        "name": "engine",
+        "status": "absent",
+        "reason": "engine_socket_absent"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "absent",
+      "reason": "engine_socket_absent",
+      "socket_path": null,
+      "version": null,
+      "api_version": null,
+      "loopback_l2_fix": "unknown",
+      "published_tcp_ports": 0,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.",
+      "No engine socket at the default rootful paths. If containers run under another socket path, pass --docker \u003cpath\u003e; ports published without a userland proxy are otherwise not visible."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 0,
+        "listening": 0,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 0,
+        "listening": 0,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "info": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 0,
+    "strict": true,
+    "visibility_gaps": false,
+    "exit_code": 0
+  },
+  "findings": []
+}

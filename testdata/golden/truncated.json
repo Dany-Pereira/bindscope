@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "partial",
+        "reason": "owner_not_found",
+        "detail": "0 of 3 sockets attributed"
+      },
+      {
+        "name": "engine",
+        "status": "absent",
+        "reason": "engine_socket_absent"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "absent",
+      "reason": "engine_socket_absent",
+      "socket_path": null,
+      "version": null,
+      "api_version": null,
+      "loopback_l2_fix": "unknown",
+      "published_tcp_ports": 0,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [
+      {
+        "column": "process",
+        "reason": "owner_not_found",
+        "rows": 3
+      }
+    ],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.",
+      "No engine socket at the default rootful paths. If containers run under another socket path, pass --docker \u003cpath\u003e; ports published without a userland proxy are otherwise not visible."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 6,
+        "listening": 2,
+        "malformed_lines_skipped": 3,
+        "port_zero_skipped": 1,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 1,
+        "listening": 1,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 4,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 3,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "info": 2,
+      "low": 0,
+      "medium": 1
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "medium",
+    "at_or_above_fail_on": 1,
+    "strict": false,
+    "visibility_gaps": true,
+    "exit_code": 1
+  },
+  "findings": [
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        61001
+      ],
+      "processes": [],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "medium",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "owner_not_found"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 631,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        61003
+      ],
+      "processes": [],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "owner_not_found"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 631,
+      "protocol": "tcp6",
+      "address": "::1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        61004
+      ],
+      "processes": [],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "owner_not_found"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

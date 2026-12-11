@@ -1,0 +1,26 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 1000 (not root: other users' sockets cannot be attributed)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (3 listening), tcp6 ok (1 listening), skipped lines 0
+  processes      partial: 1 of 4 sockets attributed (no_root)
+  engine         ok: version 28.1.1, API 1.49, 4 published TCP port(s), loopback L2 fix present, /var/run/docker.sock
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        PROCESS on 3 row(s) (no_root)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+  note Not running as root: sockets owned by other users cannot be attributed to a process.
+  note 1 published UDP port(s) not evaluated; v0.1 covers TCP only.
+
+PORT  PROTO  BIND       SCOPE             PROCESS            SOURCE                SEVERITY  VERDICT
+5432  tcp    0.0.0.0    wildcard          UNKNOWN (no_root)  container:billing-db  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+5432  tcp6   ::         wildcard (v4+v6)  UNKNOWN (no_root)  container:billing-db  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on ::)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+8080  tcp    0.0.0.0    wildcard          no socket (NAT)    container:web         MEDIUM    HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+6379  tcp    127.0.0.1  loopback          UNKNOWN (no_root)  container:cache       INFO      LOOPBACK_PUBLISHED
+8000  tcp    127.0.0.1  loopback          python3 (3100)     host                  INFO      LOOPBACK_ONLY
+
+SUMMARY 2 critical, 0 high, 1 medium, 0 low, 2 info; fail-on critical; exit 1

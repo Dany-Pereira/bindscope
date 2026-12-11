@@ -1,0 +1,19 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (0 listening), tcp6 ok (0 listening), skipped lines 0
+  processes      ok
+  engine         ok: version 29.0.1\x1b[2J, API 1.52, 2 published TCP port(s), version unparseable, /var/run/docker.sock
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        ADDRESS on 1 row(s) (engine_host_ip_unparseable); VERDICT on 1 row(s) (engine_host_ip_unparseable)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+
+PORT  PROTO  BIND       SCOPE                                 PROCESS          SOURCE                                  SEVERITY  VERDICT
+2375  tcp    0.0.0.0    wildcard                              no socket (NAT)  container:\x1b[31mpwned\x1b[0m\x07      CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+6380  tcp    not-an-ip  UNKNOWN (engine_host_ip_unparseable)  no socket (NAT)  container:safe\u202egnp.exe\x7f\x0a...  HIGH      UNKNOWN (engine_host_ip_unparseable)
+
+SUMMARY 1 critical, 1 high, 0 medium, 0 low, 0 info; fail-on critical; exit 1

@@ -1,0 +1,27 @@
+# Secrets and local environment
+.env*
+.mcp.local.json
+
+# Assistant and agent workspaces
+.claude/
+.gemini/
+.agents/
+CLAUDE.md
+GEMINI.md
+HANDOFF.md
+Plaintext.txt
+
+# Temporary test scripts
+teste_*
+
+# Build output
+/bindscope
+/dist/
+*.test
+*.out
+
+# OS and tooling
+.DS_Store
+venv/
+__pycache__/
+node_modules/

@@ -1,0 +1,21 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (3 listening), tcp6 ok (0 listening), skipped lines 0
+  processes      partial: 2 of 3 sockets attributed (proc_race)
+  engine         off (--docker off): published ports without a userland proxy are not visible
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        PROCESS on 1 row(s) (proc_race); PROCESS_NAME on 1 row(s) (proc_race); SOURCE on 1 row(s) (engine_disabled)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+  note Container engine not read (engine_disabled): ports published without a userland proxy have no listening socket and are not visible in this run.
+
+PORT  PROTO  BIND     SCOPE     PROCESS                     SOURCE                     SEVERITY  VERDICT
+9000  tcp    0.0.0.0  wildcard  UNKNOWN (proc_race)         UNKNOWN (engine_disabled)  CRITICAL  WILDCARD_BIND
+      -> action: source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.
+8081  tcp    0.0.0.0  wildcard  caddy (4003)                host                       MEDIUM    WILDCARD_BIND
+8443  tcp    0.0.0.0  wildcard  UNKNOWN (proc_race) (4001)  host                       MEDIUM    WILDCARD_BIND
+
+SUMMARY 1 critical, 0 high, 2 medium, 0 low, 0 info; fail-on high; exit 1

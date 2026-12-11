@@ -1,0 +1,7 @@
+{
+  "version": {"Version": "27.5.1", "ApiVersion": "1.47"},
+  "containers": [
+    {"Id": "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1", "Names": ["/cache"],
+     "Ports": [{"IP": "127.0.0.1", "PrivatePort": 6379, "PublicPort": 6379, "Type": "tcp"}]}
+  ]
+}

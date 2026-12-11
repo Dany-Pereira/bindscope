@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 1000,
+    "root": false,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "partial",
+        "reason": "no_root",
+        "detail": "1 of 4 sockets attributed"
+      },
+      {
+        "name": "engine",
+        "status": "denied",
+        "reason": "engine_socket_denied"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "denied",
+      "reason": "engine_socket_denied",
+      "socket_path": "/var/run/docker.sock",
+      "version": null,
+      "api_version": null,
+      "loopback_l2_fix": "unknown",
+      "published_tcp_ports": 0,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [
+      {
+        "column": "process",
+        "reason": "no_root",
+        "rows": 3
+      },
+      {
+        "column": "source",
+        "reason": "engine_socket_denied",
+        "rows": 3
+      }
+    ],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.",
+      "Container engine not read (engine_socket_denied): ports published without a userland proxy have no listening socket and are not visible in this run.",
+      "Not running as root: sockets owned by other users cannot be attributed to a process."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 3,
+        "listening": 3,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 1,
+        "listening": 1,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 4,
+    "by_severity": {
+      "critical": 2,
+      "high": 0,
+      "info": 2,
+      "low": 0,
+      "medium": 0
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 2,
+    "strict": true,
+    "visibility_gaps": true,
+    "exit_code": 3
+  },
+  "findings": [
+    {
+      "port": 5432,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41001
+      ],
+      "processes": [],
+      "source": {
+        "kind": "unknown",
+        "containers": []
+      },
+      "critical_service": "postgresql",
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "critical",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": "source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.",
+      "caveat": null,
+      "confidence": "medium",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "no_root"
+        },
+        {
+          "field": "source",
+          "reason": "engine_socket_denied"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 5432,
+      "protocol": "tcp6",
+      "address": "::",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": "system_default_dual_stack",
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41002
+      ],
+      "processes": [],
+      "source": {
+        "kind": "unknown",
+        "containers": []
+      },
+      "critical_service": "postgresql",
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "critical",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it. bindv6only=0, so it also accepts IPv4 unless the socket set IPV6_V6ONLY (not visible in procfs).",
+      "action": "source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.",
+      "caveat": null,
+      "confidence": "medium",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "no_root"
+        },
+        {
+          "field": "source",
+          "reason": "engine_socket_denied"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41010
+      ],
+      "processes": [],
+      "source": {
+        "kind": "unknown",
+        "containers": []
+      },
+      "critical_service": "redis",
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "medium",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "no_root"
+        },
+        {
+          "field": "source",
+          "reason": "engine_socket_denied"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 8000,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 1000,
+      "inodes": [
+        41030
+      ],
+      "processes": [
+        {
+          "pid": 3100,
+          "name": "python3",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

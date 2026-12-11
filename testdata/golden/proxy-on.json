@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "ok"
+      },
+      {
+        "name": "engine",
+        "status": "ok"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "ok",
+      "reason": null,
+      "socket_path": "/var/run/docker.sock",
+      "version": "28.1.1",
+      "api_version": "1.49",
+      "loopback_l2_fix": "fixed",
+      "published_tcp_ports": 4,
+      "published_udp_ports_not_evaluated": 1
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.",
+      "1 published UDP port(s) not evaluated; v0.1 covers TCP only."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 3,
+        "listening": 3,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 1,
+        "listening": 1,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 4,
+    "by_severity": {
+      "critical": 2,
+      "high": 0,
+      "info": 1,
+      "low": 0,
+      "medium": 1
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 2,
+    "strict": false,
+    "visibility_gaps": false,
+    "exit_code": 1
+  },
+  "findings": [
+    {
+      "port": 5432,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41001
+      ],
+      "processes": [
+        {
+          "pid": 2101,
+          "name": "docker-proxy",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "billing-db",
+            "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+            "container_port": 5432
+          }
+        ]
+      },
+      "critical_service": "postgresql",
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "critical",
+      "reason": "Published by container billing-db on 0.0.0.0. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 5432,
+      "protocol": "tcp6",
+      "address": "::",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": "system_default_dual_stack",
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41002
+      ],
+      "processes": [
+        {
+          "pid": 2101,
+          "name": "docker-proxy",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "billing-db",
+            "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+            "container_port": 5432
+          }
+        ]
+      },
+      "critical_service": "postgresql",
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on ::)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "critical",
+      "reason": "Published by container billing-db on ::. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41020
+      ],
+      "processes": [
+        {
+          "pid": 2120,
+          "name": "docker-proxy",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "web",
+            "id": "c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2",
+            "container_port": 80
+          }
+        ]
+      },
+      "critical_service": null,
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "medium",
+      "reason": "Published by container web on 0.0.0.0. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        41010
+      ],
+      "processes": [
+        {
+          "pid": 2102,
+          "name": "docker-proxy",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "cache",
+            "id": "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
+            "container_port": 6379
+          }
+        ]
+      },
+      "critical_service": "redis",
+      "verdict": "LOOPBACK_PUBLISHED",
+      "verdict_code": "LOOPBACK_PUBLISHED",
+      "severity": "info",
+      "reason": "Published by container cache on host loopback only.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

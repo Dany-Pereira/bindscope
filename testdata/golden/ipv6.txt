@@ -1,0 +1,27 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (2 listening), tcp6 ok (8 listening), skipped lines 0
+  processes      partial: 0 of 9 sockets attributed (owner_not_found)
+  engine         off (--docker off): published ports without a userland proxy are not visible
+  bindv6only     1 (IPv6 wildcard sockets are IPv6-only unless they clear IPV6_V6ONLY)
+  unknown        PROCESS on 9 row(s) (owner_not_found); SOURCE on 9 row(s) (engine_disabled)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+  note Container engine not read (engine_disabled): ports published without a userland proxy have no listening socket and are not visible in this run.
+  note 1 duplicate socket row(s) merged (same protocol, address and port).
+
+PORT  PROTO  BIND                 SCOPE                 PROCESS                    SOURCE                     SEVERITY  VERDICT
+5432  tcp6   fd00::10             private               UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  HIGH      SPECIFIC_ADDRESS_BIND
+9092  tcp6   ::ffff:100.64.1.2    cgnat (v4-mapped)     UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  HIGH      SPECIFIC_ADDRESS_BIND
+443   tcp    0.0.0.0              wildcard              UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  MEDIUM    WILDCARD_BIND
+443   tcp6   ::                   wildcard              UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  MEDIUM    WILDCARD_BIND
+443   tcp6   2001:db8::10         public                UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  MEDIUM    SPECIFIC_ADDRESS_BIND
+8080  tcp6   ::ffff:203.0.113.10  public (v4-mapped)    UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  MEDIUM    SPECIFIC_ADDRESS_BIND
+9100  tcp6   fe80::1              link-local            UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  LOW       SPECIFIC_ADDRESS_BIND
+7000  tcp6   ::ffff:127.0.0.1     loopback (v4-mapped)  UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  INFO      LOOPBACK_ONLY
+8443  tcp6   ::1                  loopback              UNKNOWN (owner_not_found)  UNKNOWN (engine_disabled)  INFO      LOOPBACK_ONLY
+
+SUMMARY 0 critical, 2 high, 4 medium, 1 low, 2 info; fail-on low; exit 1

@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "ok"
+      },
+      {
+        "name": "engine",
+        "status": "ok"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "ok",
+      "reason": null,
+      "socket_path": "/var/run/docker.sock",
+      "version": "28.3.3",
+      "api_version": "1.51",
+      "loopback_l2_fix": "fixed",
+      "published_tcp_ports": 4,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 6,
+        "listening": 5,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 1,
+        "listening": 1,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 10,
+    "by_severity": {
+      "critical": 3,
+      "high": 1,
+      "info": 3,
+      "low": 0,
+      "medium": 3
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 3,
+    "strict": false,
+    "visibility_gaps": false,
+    "exit_code": 1
+  },
+  "findings": [
+    {
+      "port": 5432,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "billing-db",
+            "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+            "container_port": 5432
+          }
+        ]
+      },
+      "critical_service": "postgresql",
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "critical",
+      "reason": "Published by container billing-db on 0.0.0.0. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it. No listening socket exists for it (userland proxy disabled); it was found in engine metadata.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 5432,
+      "protocol": "tcp6",
+      "address": "::",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "billing-db",
+            "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+            "container_port": 5432
+          }
+        ]
+      },
+      "critical_service": "postgresql",
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on ::)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "critical",
+      "reason": "Published by container billing-db on ::. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it. No listening socket exists for it (userland proxy disabled); it was found in engine metadata.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 11211,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 113,
+      "inodes": [
+        31005
+      ],
+      "processes": [
+        {
+          "pid": 1402,
+          "name": "memcached",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": "memcached",
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "critical",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": "validate cloud/security-group and host INPUT rules, or bind this service to loopback or a private address.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 3306,
+      "protocol": "tcp",
+      "address": "10.0.0.5",
+      "scope": "private",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 27,
+      "inodes": [
+        31004
+      ],
+      "processes": [
+        {
+          "pid": 1310,
+          "name": "mysqld",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": "mysql",
+      "verdict": "SPECIFIC_ADDRESS_BIND",
+      "verdict_code": "SPECIFIC_ADDRESS_BIND",
+      "severity": "high",
+      "reason": "Bound to one private address; reachability depends on which networks reach that interface.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 22,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        31002
+      ],
+      "processes": [
+        {
+          "pid": 811,
+          "name": "sshd",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "medium",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 22,
+      "protocol": "tcp6",
+      "address": "::",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": "system_default_dual_stack",
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        31006
+      ],
+      "processes": [
+        {
+          "pid": 811,
+          "name": "sshd",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "medium",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it. bindv6only=0, so it also accepts IPv4 unless the socket set IPV6_V6ONLY (not visible in procfs).",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "web",
+            "id": "c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2",
+            "container_port": 80
+          }
+        ]
+      },
+      "critical_service": null,
+      "verdict": "HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)",
+      "verdict_code": "HOST_FIREWALL_BYPASS",
+      "severity": "medium",
+      "reason": "Published by container web on 0.0.0.0. The engine diverts this traffic in the nat table before the host INPUT chain, so default host INPUT rules do not filter it. No listening socket exists for it (userland proxy disabled); it was found in engine metadata.",
+      "action": "validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.",
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 53,
+      "protocol": "tcp",
+      "address": "127.0.0.53",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 101,
+      "inodes": [
+        31001
+      ],
+      "processes": [
+        {
+          "pid": 544,
+          "name": "systemd-resolve",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 3000,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 1000,
+      "inodes": [
+        31003
+      ],
+      "processes": [
+        {
+          "pid": 1207,
+          "name": "node",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "LOOPBACK_ONLY",
+      "verdict_code": "LOOPBACK_ONLY",
+      "severity": "info",
+      "reason": "Bound to loopback; other hosts cannot connect to it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "address": "127.0.0.1",
+      "scope": "loopback",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": false,
+      "uid": null,
+      "inodes": [],
+      "processes": [],
+      "source": {
+        "kind": "container",
+        "containers": [
+          {
+            "name": "cache",
+            "id": "b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1",
+            "container_port": 6379
+          }
+        ]
+      },
+      "critical_service": "redis",
+      "verdict": "LOOPBACK_PUBLISHED",
+      "verdict_code": "LOOPBACK_PUBLISHED",
+      "severity": "info",
+      "reason": "Published by container cache on host loopback only.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

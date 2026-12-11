@@ -1,0 +1,24 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 1000 (not root: other users' sockets cannot be attributed)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (3 listening), tcp6 ok (1 listening), skipped lines 0
+  processes      partial: 1 of 4 sockets attributed (no_root)
+  engine         UNKNOWN (engine_socket_denied): /var/run/docker.sock
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        PROCESS on 3 row(s) (no_root); SOURCE on 3 row(s) (engine_socket_denied)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+  note Container engine not read (engine_socket_denied): ports published without a userland proxy have no listening socket and are not visible in this run.
+  note Not running as root: sockets owned by other users cannot be attributed to a process.
+
+PORT  PROTO  BIND       SCOPE             PROCESS            SOURCE                          SEVERITY  VERDICT
+5432  tcp    0.0.0.0    wildcard          UNKNOWN (no_root)  UNKNOWN (engine_socket_denied)  CRITICAL  WILDCARD_BIND
+      -> action: source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.
+5432  tcp6   ::         wildcard (v4+v6)  UNKNOWN (no_root)  UNKNOWN (engine_socket_denied)  CRITICAL  WILDCARD_BIND
+      -> action: source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.
+6379  tcp    127.0.0.1  loopback          UNKNOWN (no_root)  UNKNOWN (engine_socket_denied)  INFO      LOOPBACK_ONLY
+8000  tcp    127.0.0.1  loopback          python3 (3100)     host                            INFO      LOOPBACK_ONLY
+
+SUMMARY 2 critical, 0 high, 0 medium, 0 low, 2 info; fail-on critical; exit 1

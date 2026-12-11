@@ -1,0 +1,24 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (3 listening), tcp6 ok (1 listening), skipped lines 0
+  processes      ok
+  engine         ok: version 27.5.1, API 1.47, 1 published TCP port(s), older than 28.0.0, /var/run/docker.sock
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        SOURCE on 3 row(s) (engine_no_match)
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+
+PORT  PROTO  BIND       SCOPE             PROCESS              SOURCE                               SEVERITY  VERDICT
+5432  tcp    0.0.0.0    wildcard          docker-proxy (2101)  container:UNKNOWN (engine_no_match)  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+5432  tcp6   ::         wildcard (v4+v6)  docker-proxy (2101)  container:UNKNOWN (engine_no_match)  CRITICAL  HOST_FIREWALL_BYPASS (Docker NAT on ::)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+8080  tcp    0.0.0.0    wildcard          docker-proxy (2120)  container:UNKNOWN (engine_no_match)  MEDIUM    HOST_FIREWALL_BYPASS (Docker NAT on 0.0.0.0)
+      -> action: validate cloud/security-group rules or add a DOCKER-USER rule; host INPUT rules do not protect this port.
+6379  tcp    127.0.0.1  loopback          docker-proxy (2102)  container:cache                      LOW       LOOPBACK_PUBLISHED
+      -> caveat: engine older than 28.0.0 or version unknown: older releases could allow hosts on the same L2 segment to reach loopback-published ports.
+
+SUMMARY 2 critical, 0 high, 1 medium, 1 low, 0 info; fail-on low; exit 1

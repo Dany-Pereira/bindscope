@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "default": "deny",
+  "allow": [
+    {"port": 22, "protocol": "tcp", "scope": "wildcard", "process": "sshd"},
+    {"port": 22, "protocol": "tcp6", "scope": "wildcard", "process": "sshd"},
+    {"port": 53, "protocol": "tcp", "scope": "loopback"},
+    {"port": 3000, "protocol": "tcp", "scope": "loopback", "process": "node"},
+    {"port": 3306, "protocol": "tcp", "scope": "private", "process": "mysqld"},
+    {"port": 6379, "protocol": "tcp", "scope": "loopback", "container": "cache"},
+    {"port": 5432, "protocol": "tcp", "scope": "loopback", "container": "billing-db"},
+    {"port": 8080, "protocol": "tcp", "scope": "wildcard", "container": "web"}
+  ],
+  "critical_ports": {
+    "add": [{"port": 8081, "label": "internal-admin"}],
+    "remove": [9000]
+  }
+}

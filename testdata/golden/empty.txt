@@ -1,0 +1,17 @@
+bindscope 0.1.0  snapshot of fixture-host at 2026-01-15T09:30:00Z
+
+VISIBILITY
+  user           uid 0 (root)
+  namespace      net:[4026531840]; only this network namespace is covered
+  kernel tables  tcp ok (0 listening), tcp6 ok (0 listening), skipped lines 0
+  processes      ok
+  engine         absent: no engine socket at the default rootful path
+  bindv6only     0 (IPv6 wildcard sockets accept IPv4 unless they set IPV6_V6ONLY)
+  unknown        none: every column was observed
+  note Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.
+  note Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.
+  note No engine socket at the default rootful paths. If containers run under another socket path, pass --docker <path>; ports published without a userland proxy are otherwise not visible.
+
+No TCP listeners and no published TCP ports found in this network namespace.
+
+SUMMARY 0 critical, 0 high, 0 medium, 0 low, 0 info; fail-on critical; exit 0

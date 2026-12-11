@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: No third-party modules
+        run: |
+          if grep -Eq '^[[:space:]]*require([[:space:](]|$)' go.mod; then
+            echo "go.mod must not contain require directives"; exit 1
+          fi
+          if [ -e go.sum ]; then
+            echo "go.sum must not exist"; exit 1
+          fi
+
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test -race
+        run: go test -race -count=1 ./...
+
+      - name: Fuzz smoke
+        run: |
+          go test -run='^$' -fuzz='^FuzzParseTable$' -fuzztime=15s ./internal/procfs
+          go test -run='^$' -fuzz='^FuzzParse$' -fuzztime=15s ./internal/policy
+          go test -run='^$' -fuzz='^FuzzTerminal$' -fuzztime=15s ./internal/report
+
+      - name: Static cross-compile
+        run: |
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -o "dist/bindscope_linux_$arch" ./cmd/bindscope
+            file "dist/bindscope_linux_$arch" | tee /dev/stderr | grep -q 'statically linked'
+          done
+
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  integration:
+    # Publishes a throwaway port on the runner's Docker Engine and asserts
+    # the bypass verdict end to end, without root.
+    runs-on: ubuntu-24.04
+    needs: test
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Build
+        run: CGO_ENABLED=0 go build -trimpath -o bindscope ./cmd/bindscope
+
+      - name: Publish a throwaway port
+        run: |
+          docker version --format 'engine {{.Server.Version}}'
+          docker run -d --name bindscope-it -p 18080:8080 busybox:1.37 sleep 300
+
+      - name: Assert HOST_FIREWALL_BYPASS
+        run: |
+          ./bindscope --json --fail-on none > report.json
+          jq '.visibility.engine' report.json
+          jq -e '[.findings[] | select(.port == 18080 and .protocol == "tcp"
+                  and .verdict_code == "HOST_FIREWALL_BYPASS"
+                  and .source.containers[0].name == "bindscope-it")] | length == 1' report.json
+          ./bindscope --fail-on none --color never
+
+      - name: Clean up
+        if: always()
+        run: docker rm -f bindscope-it

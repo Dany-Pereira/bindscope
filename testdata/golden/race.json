@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "bindscope",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-01-15T09:30:00Z",
+  "host": "fixture-host",
+  "visibility": {
+    "euid": 0,
+    "root": true,
+    "net_namespace": "net:[4026531840]",
+    "proc_root": "/proc",
+    "sources": [
+      {
+        "name": "tcp",
+        "status": "ok"
+      },
+      {
+        "name": "tcp6",
+        "status": "ok"
+      },
+      {
+        "name": "processes",
+        "status": "partial",
+        "reason": "proc_race",
+        "detail": "2 of 3 sockets attributed"
+      },
+      {
+        "name": "engine",
+        "status": "disabled",
+        "reason": "docker_off"
+      },
+      {
+        "name": "bindv6only",
+        "status": "ok"
+      }
+    ],
+    "engine": {
+      "status": "disabled",
+      "reason": null,
+      "socket_path": null,
+      "version": null,
+      "api_version": null,
+      "loopback_l2_fix": "unknown",
+      "published_tcp_ports": 0,
+      "published_udp_ports_not_evaluated": 0
+    },
+    "ipv6_bindv6only": {
+      "value": 0,
+      "reason": null
+    },
+    "procfs_hidepid": "off",
+    "unknown_columns": [
+      {
+        "column": "process",
+        "reason": "proc_race",
+        "rows": 1
+      },
+      {
+        "column": "process_name",
+        "reason": "proc_race",
+        "rows": 1
+      },
+      {
+        "column": "source",
+        "reason": "engine_disabled",
+        "rows": 1
+      }
+    ],
+    "notes": [
+      "Only sockets in network namespace net:[4026531840] are listed; listeners inside other namespaces, such as ports a container does not publish, are not covered.",
+      "Verdicts state what the host firewall can and cannot see. They do not prove reachability from other networks.",
+      "Container engine not read (engine_disabled): ports published without a userland proxy have no listening socket and are not visible in this run."
+    ]
+  },
+  "diagnostics": {
+    "tables": [
+      {
+        "table": "tcp",
+        "lines": 3,
+        "listening": 3,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      },
+      {
+        "table": "tcp6",
+        "lines": 0,
+        "listening": 0,
+        "malformed_lines_skipped": 0,
+        "port_zero_skipped": 0,
+        "truncated": false
+      }
+    ],
+    "skipped_lines": 0,
+    "duplicates_merged": 0,
+    "timed_out": false,
+    "time_budget": "10s"
+  },
+  "summary": {
+    "findings": 3,
+    "by_severity": {
+      "critical": 1,
+      "high": 0,
+      "info": 0,
+      "low": 0,
+      "medium": 2
+    },
+    "policy_file": null,
+    "policy_violations": 0,
+    "fail_on": "critical",
+    "at_or_above_fail_on": 1,
+    "strict": false,
+    "visibility_gaps": true,
+    "exit_code": 1
+  },
+  "findings": [
+    {
+      "port": 9000,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        51001
+      ],
+      "processes": [],
+      "source": {
+        "kind": "unknown",
+        "containers": []
+      },
+      "critical_service": "clickhouse-native/minio/php-fpm",
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "critical",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": "source unknown: if a container publishes this port, host INPUT rules do not protect it; validate cloud/security-group, DOCKER-USER and host INPUT rules.",
+      "caveat": null,
+      "confidence": "medium",
+      "unknown_fields": [
+        {
+          "field": "process",
+          "reason": "proc_race"
+        },
+        {
+          "field": "source",
+          "reason": "engine_disabled"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 8081,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        51003
+      ],
+      "processes": [
+        {
+          "pid": 4003,
+          "name": "caddy",
+          "name_unknown_reason": null
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "medium",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    },
+    {
+      "port": 8443,
+      "protocol": "tcp",
+      "address": "0.0.0.0",
+      "scope": "wildcard",
+      "v4_mapped": false,
+      "dual_stack": null,
+      "socket_observed": true,
+      "uid": 0,
+      "inodes": [
+        51002
+      ],
+      "processes": [
+        {
+          "pid": 4001,
+          "name": null,
+          "name_unknown_reason": "proc_race"
+        }
+      ],
+      "source": {
+        "kind": "host",
+        "containers": []
+      },
+      "critical_service": null,
+      "verdict": "WILDCARD_BIND",
+      "verdict_code": "WILDCARD_BIND",
+      "severity": "medium",
+      "reason": "Accepts connections on every interface; host INPUT rules govern it.",
+      "action": null,
+      "caveat": null,
+      "confidence": "high",
+      "unknown_fields": [
+        {
+          "field": "process_name",
+          "reason": "proc_race"
+        }
+      ],
+      "policy": {
+        "status": "not_evaluated",
+        "rule": null,
+        "detail": null
+      }
+    }
+  ]
+}

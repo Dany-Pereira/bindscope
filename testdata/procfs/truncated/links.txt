@@ -1,0 +1,2 @@
+# Symlinks created by the test helper: <path relative to proc/> <target>
+self/ns/net net:[4026531840]

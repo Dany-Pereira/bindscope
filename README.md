@@ -256,4 +256,6 @@ The `--json` schema is stable on purpose. Store one snapshot per deploy and the 
 
 ---
 
-Maintained by Daniel Pereira, Founder of [FractalSec](https://fractalsec.com.br): continuous monitoring for production hosts.
+### Continuous Monitoring & Production Defense
+This tool is designed for point-in-time local checks. If you need continuous 24/7 monitoring for VPS infrastructure, web attack surfaces, credential leaks, and automated AI/MCP workflow auditing, check out **[FractalSec](https://fractalsec.com.br/)**.
+---
